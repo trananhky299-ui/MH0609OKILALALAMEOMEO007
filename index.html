@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gửi MH ⛏️</title>
+    <link href="https://fonts.googleapis.com/css2?family=VT323&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="ulala.css">
+</head>
+<body>
+<div class="background-scenery">
+    <div class="sun"></div>
+    <div class="house">
+  <div class="roof-structure">
+    <div class="roof-main"></div>
+    <div class="dormer left"></div>
+    <div class="dormer right"></div>
+  </div>
+  <div class="house-body">
+    <div class="wall-section left">
+      <div class="window large"></div>
+      <div class="planter"></div>
+    </div>
+    <div class="wall-section center">
+        <div class="window small"></div>
+      <div class="door"></div>
+    </div>
+    <div class="wall-section right">
+      <div class="window large"></div>
+      <div class="planter"></div>
+    </div>
+  </div>
+  <div class="foundation"></div>
+</div>
+   <div class="tree">
+    <div class="foliage">
+        <div class="layer-1"></div>
+        <div class="layer-2">
+            <div class="apple pos-1">
+                </div>
+        </div>
+        <div class="layer-3">
+             <div class="apple pos-2"></div>
+             <div class="apple pos-3"></div>
+        </div>
+    </div>
+
+    <div class="trunk"></div>
+</div>
+    <div class="clouds"></div>
+    <div class="ground"></div>
+</div>
+
+<div class="hearts"></div>
+
+<div class="card">
+    <div class="zoom-control">
+    🔍 <input type="range" id="zoomSlider" min="70" max="130" value="100">
+</div>
+    <div class="card-header">
+        <span>📝 MESSAGE_FROM_ME.TXT</span>
+    </div>
+    <div class="card-body">
+        <div class="scroll-content">
+            <p>
+                Thì bình thường tui cũng không biết giải thích bằng cách nói chuyện đâu (để nói chuyện ngoài đời chắc ngồi ậm ờ hết mấy tiếng). Văn này tui soạn =))),và tui k giỏi văn lắm nên có lủng củng thì thông cảm nha.<br><br>
+
+Cũng khó nói, nhưng tui cảm giác tui vẫn có cảm tình với Hảo. Kiểu... trên mức tình bạn, Hảo biết đó (ê không phải bạn siêu thân nha). Tui không muốn tụi mình cứ là như này mãi. Có lúc tui cũng nghĩ "bình thường" với Hảo được rồi nhưng mà... khó =)))<br><br>
+
+Tui biết hồi nhỏ mình là con nít, nghĩ linh tinh. Nhưng thật là tui vẫn thích tính cách của Hảo từ lúc nói chuyện lại. Hảo vui vẻ, năng động, hoạt bát, và chắc chắn là Hảo <strong>xinh gái</strong> (có make up hay không vẫn đẹp, chắc chắn không nịnh, tiêu chuẩn của gu mà).<br><br>
+
+Tui thích cái việc Hảo nói chuyện nữa, tui thích khi nghe Hảo kể chuyện rồi nói về đủ thứ với tui.<br><br>
+
+Chung quy lại là: <strong>tui có tình cảm với Hảo</strong><br><br>
+                Thế... Hảo nghĩ như thế nào?<br>
+                <span style="font-size: 0.8em; color: #555;">(Nếu Hảo cũng có cảm tình với mình thì tụi mình bắt đầu. Còn không thì cũng không sao, tui muốn bà được vui vẻ mà).</span>
+            </p>
+        </div>
+
+        <div class="buttons">
+            <button class="think-btn" onclick="window.location.href='think.html'">TUI ĐÃ NGHĨ GÌ ?</button>
+            <button class="yes">OKE (ĐỒNG Ý) </button>
+            <button class="no">KHÔNG (TỪ CHỐI) </button>
+        </div>
+    </div>
+</div>
+
+<script>
+// ===== LINK MESSENGER =====
+const header = document.querySelector(".card-header");
+const myMessengerLink = "https://m.me/aanh.ky.230106";
+
+const yesBtn = document.querySelector('.yes');
+const noBtn = document.querySelector('.no');
+
+yesBtn.addEventListener('click', () => {
+    alert("Cảm ơn Hảo vì đã chọn tui 💚\n(Messenger sẽ mở lên, Hảo nhắn 'Okela' cho tui biết nha!)");
+    window.open(myMessengerLink, '_blank');
+});
+
+noBtn.addEventListener('click', () => {
+    alert("Tui tôn trọng quyết định của Hảo (ê nhớ nhắn là 'thôi' để tui biết nghen)");
+    window.open(myMessengerLink, '_blank');
+});
+
+
+// ===== CARD ZOOM + DRAG =====
+const slider = document.getElementById("zoomSlider");
+const card = document.querySelector(".card");
+
+// Biến trạng thái
+let scale = 1; // Giá trị zoom hiện tại
+let posX = 0, posY = 0; // Vị trí hiện tại
+let startX = 0, startY = 0; // Vị trí bắt đầu chạm
+let isDragging = false; // Đang kéo hay không
+
+// ===== HÀM CẬP NHẬT VỊ TRÍ & ZOOM =====
+function updateTransform() {
+    // Chỉ lấy giá trị từ slider
+    const currentScale = slider.value / 100;
+    card.style.transform = `translate(${posX}px, ${posY}px) scale(${currentScale})`;
+}
+
+// ===== SLIDER ZOOM =====
+slider.addEventListener("input", () => {
+    updateTransform();
+});
+
+
+// ===== XỬ LÝ KÉO THẢ (DRAG) - CHỈ TRÊN HEADER =====
+// Lưu ý: Chỉ cho phép nắm đầu (header) kéo đi, nắm thân (text) để đọc.
+
+header.addEventListener("touchstart", (e) => {
+    // Chỉ xử lý khi chạm 1 ngón
+    if (e.touches.length === 1) {
+        isDragging = true;
+        // Tính toán vị trí bắt đầu trừ đi vị trí hiện tại của card
+        startX = e.touches[0].clientX - posX;
+        startY = e.touches[0].clientY - posY;
+        
+        // Reset transition để kéo cho mượt, không bị delay
+        card.style.transition = 'none';
+    }
+}, { passive: false });
+
+// Sự kiện di chuyển ngón tay trên màn hình (bắt sự kiện vào window để không bị tuột tay)
+window.addEventListener("touchmove", (e) => {
+    if (!isDragging) return;
+    
+    // Chặn hành động cuộn trang mặc định của trình duyệt -> CÁI NÀY QUAN TRỌNG ĐỂ KHÔNG BAY NHÀ
+    e.preventDefault(); 
+
+    // Tính toán vị trí mới
+    posX = e.touches[0].clientX - startX;
+    posY = e.touches[0].clientY - startY;
+
+    updateTransform();
+}, { passive: false });
+
+window.addEventListener("touchend", () => {
+    isDragging = false;
+    // Thêm chút transition nhẹ khi thả tay ra cho mượt (tuỳ chọn)
+    card.style.transition = 'transform 0.1s ease-out';
+});
+
+
+// ===== DOUBLE TAP HEADER ĐỂ RESET VỊ TRÍ =====
+// (Tính năng phụ: gõ 2 cái vào thanh tiêu đề để nó về giữa màn hình)
+let lastTap = 0;
+header.addEventListener("touchend", (e) => {
+    const now = Date.now();
+    if (now - lastTap < 300) {
+        // Reset về mặc định
+        posX = 0;
+        posY = 0;
+        slider.value = 100;
+        updateTransform();
+    }
+    lastTap = now;
+});
+
+</script>
+
+</body>
+</html>
